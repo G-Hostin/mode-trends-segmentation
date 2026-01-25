@@ -1,0 +1,20 @@
+# ruff.toml
+
+line-length = 100
+extend-exclude = [".venv", "data"]
+
+[lint]
+# Check de base :
+# - E/F : erreurs type flake8 (imports, syntax, etc.)
+# - B   : bugbear (pièges fréquents)
+# - I   : tri des imports (remplace isort)
+select = ["E4", "E7", "E9", "F", "B", "I"]
+
+# Ruff-format gère déjà la mise en forme, donc pas de “line too long” du linter
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+"notebooks/*.ipynb" = ["F401"]
+
+[format]
+quote-style = "double"
